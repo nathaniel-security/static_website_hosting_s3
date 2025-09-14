@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error - Nathaniel's Security & Research Lab</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .error-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #111827, #1f2937);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .error-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(16, 185, 129, 0.03) 2px, rgba(16, 185, 129, 0.03) 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(16, 185, 129, 0.03) 2px, rgba(16, 185, 129, 0.03) 4px);
+            pointer-events: none;
+        }
+
+        .error-content {
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .error-code {
+            font-size: 8rem;
+            font-weight: bold;
+            color: #10b981;
+            margin: 0;
+            line-height: 1;
+            text-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+            animation: glitch 2s ease-in-out infinite alternate-reverse;
+        }
+
+        .error-title {
+            font-size: 2rem;
+            color: #ffffff;
+            margin: 1rem 0;
+        }
+
+        .error-message {
+            font-size: 1.1rem;
+            color: #9ca3af;
+            margin-bottom: 2rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .error-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .error-button {
+            background: #10b981;
+            color: #ffffff;
+            padding: 12px 30px;
+            border: 2px solid #10b981;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .error-button:hover {
+            background: transparent;
+            color: #10b981;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .error-button.secondary {
+            background: transparent;
+            color: #10b981;
+        }
+
+        .error-button.secondary:hover {
+            background: #10b981;
+            color: #ffffff;
+        }
+
+        .terminal-text {
+            font-family: 'Courier New', monospace;
+            color: #10b981;
+            margin-top: 3rem;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        @keyframes glitch {
+            0% {
+                text-shadow:
+                    0 0 20px rgba(16, 185, 129, 0.5),
+                    -2px 0 #ff0080,
+                    2px 0 #00ffff;
+            }
+            25% {
+                text-shadow:
+                    0 0 20px rgba(16, 185, 129, 0.5),
+                    2px 0 #ff0080,
+                    -2px 0 #00ffff;
+            }
+            50% {
+                text-shadow:
+                    0 0 20px rgba(16, 185, 129, 0.5),
+                    -1px 0 #ff0080,
+                    1px 0 #00ffff;
+            }
+            75% {
+                text-shadow:
+                    0 0 20px rgba(16, 185, 129, 0.5),
+                    1px 0 #ff0080,
+                    -1px 0 #00ffff;
+            }
+            100% {
+                text-shadow:
+                    0 0 20px rgba(16, 185, 129, 0.5),
+                    0 0 #ff0080,
+                    0 0 #00ffff;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .error-code {
+                font-size: 5rem;
+            }
+
+            .error-title {
+                font-size: 1.5rem;
+            }
+
+            .error-message {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="error-container">
+        <div class="error-content">
+            <h1 class="error-code">404</h1>
+            <h2 class="error-title">Access Denied</h2>
+            <p class="error-message">
+                The system you're trying to reach doesn't exist in this lab.
+                Either it's been decommissioned, or you've stumbled upon a path that was never meant to be.
+            </p>
+            <div class="error-actions">
+                <a href="/" class="error-button">Return Home</a>
+                <a href="/#contact" class="error-button secondary">Report Issue</a>
+            </div>
+            <p class="terminal-text">
+                > ERROR: Resource not found at requested location<br>
+                > Suggestion: Check your coordinates and try again_
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Add some interactive glitch effect on mouse move
+        document.addEventListener('mousemove', (e) => {
+            const errorCode = document.querySelector('.error-code');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+
+            if (errorCode) {
+                errorCode.style.transform = `translate(${x * 10 - 5}px, ${y * 10 - 5}px)`;
+            }
+        });
+
+        // Random glitch text effect
+        const errorCode = document.querySelector('.error-code');
+        const originalText = errorCode.textContent;
+
+        setInterval(() => {
+            if (Math.random() > 0.95) {
+                errorCode.textContent = Math.random() > 0.5 ? '403' : '500';
+                setTimeout(() => {
+                    errorCode.textContent = originalText;
+                }, 100);
+            }
+        }, 3000);
+    </script>
+</body>
+</html>
